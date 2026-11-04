@@ -9,7 +9,7 @@ from math import atan2, sqrt, pi
 class RTCTurtleSimClass(Node):
 
     def __init__(self, turtleName='turtle1'):
-        super().__init__('turtlebot_controller')
+        super().__init__('controller_node' + turtleName)
 
         # Attribute der Klasse
         self.pose = Pose()
@@ -156,7 +156,7 @@ class RTCTurtleSimClass(Node):
 def main(args=None):
     rclpy.init(args=args)
 
-    turtle = TurtleBotClass('turtle1')
+    turtle = RTCTurtleSimClass('turtle1')
 
     try:
         # Erste Pose empfangen

@@ -1,11 +1,13 @@
 
-#!/usr/bin/env python3
-# --- TurtleClass_move2Goal.py ------
 # ROS 2 Jazzy
 # ----------------------------
+# usage:        $1 ros2 run turtlesim turtlesim_node
+# 2te Turtle spawnen:   
+# $2 ros2 service call /spawn turtlesim/srv/Spawn "{x: 5.0, y: 5.0, theta: 0.0, name: 'turtle2'}"
+# usage: run this script in another terminal
 
 import rclpy
-from TurtleClassFile import TurtleBotClass
+from RTCTurtleSimClass import RTCTurtleSimClass
 
 
 def main(args=None):
@@ -17,7 +19,7 @@ def main(args=None):
 
     try:
         # Erste Turtle
-        turtle1 = TurtleBotClass('turtle1')
+        turtle1 = RTCTurtleSimClass('turtle1')
 
         # Auf erste Pose-Nachricht warten
         while rclpy.ok() and not turtle1.pose_received:
@@ -28,7 +30,7 @@ def main(args=None):
         turtle1.move2goal()
 
         # Zweite Turtle
-        turtle2 = TurtleBotClass('turtle2')
+        turtle2 = RTCTurtleSimClass('turtle2')
 
         # Auf erste Pose-Nachricht warten
         while rclpy.ok() and not turtle2.pose_received:
