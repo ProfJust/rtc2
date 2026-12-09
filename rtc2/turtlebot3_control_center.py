@@ -8,6 +8,8 @@ from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
     QGridLayout, QGroupBox, QLabel, QPushButton, QComboBox, QLineEdit,
     QSpinBox, QFileDialog, QPlainTextEdit, QMessageBox)
 
+# sudo apt install pyqt6-dev-tools 
+# NICHT PIP verwenden, da PyQt6.QtWidgets nicht in PyPI enthalten ist.
 
 class ControlCenter(QWidget):
     def __init__(self):
